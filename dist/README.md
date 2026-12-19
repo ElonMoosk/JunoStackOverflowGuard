@@ -1,4 +1,4 @@
-﻿# 设计器崩溃恢复指南 · Designer recovery guide
+# 设计器崩溃恢复指南 · Designer recovery guide
 
 ## 中文
 
@@ -9,7 +9,7 @@
 ### 安装与检查
 
 1. 在 Windows 上至少运行一次游戏，让游戏创建用户数据目录。关闭游戏。
-2. 从[项目首页](https://github.com/ElonMoosk/JunoStackOverflowGuard)按说明构建安装器，或使用你已取得的安装器。双击 `JunoStackOverflowGuard-Setup.exe`。安装器默认启用当前用户登录时自启动，并启动后台守护。
+2. [下载 Windows 安装包](https://github.com/ElonMoosk/JunoStackOverflowGuard/releases/latest/download/JunoStackOverflowGuard-Setup.exe)，双击 `JunoStackOverflowGuard-Setup.exe`。安装器默认启用当前用户登录时自启动，并启动后台守护。
 3. 默认安装目录为 `%USERPROFILE%\AppData\LocalLow\Jundroo\SimpleRockets 2\StackOverflowGuard`。在该目录打开 Windows PowerShell 5.1，运行下方的状态查询命令。运行记录保存在 `guard.log`。
 
 ```powershell
@@ -40,7 +40,7 @@ When the designer keeps reopening a craft that triggers a stack overflow, the gu
 ### Install and check
 
 1. Launch Juno on Windows at least once to create its data folder, then exit.
-2. Follow the [build instructions](https://github.com/ElonMoosk/JunoStackOverflowGuard) or use an installer you already have. Run `JunoStackOverflowGuard-Setup.exe`. By default it starts the guard and enables automatic startup at sign-in for the current user.
+2. [Download the Windows installer](https://github.com/ElonMoosk/JunoStackOverflowGuard/releases/latest/download/JunoStackOverflowGuard-Setup.exe). Run `JunoStackOverflowGuard-Setup.exe`. By default it starts the guard and enables automatic startup at sign-in for the current user.
 3. Open Windows PowerShell 5.1 in `%USERPROFILE%\AppData\LocalLow\Jundroo\SimpleRockets 2\StackOverflowGuard` and run the status command shown above. Check `guard.log` for previous actions.
 
 ### Recover your edits

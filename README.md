@@ -6,7 +6,7 @@
 
 **[直接下载 Windows 安装包](https://github.com/ElonMoosk/JunoStackOverflowGuard/releases/latest/download/JunoStackOverflowGuard-Setup.exe)** · [发布记录与校验值](https://github.com/ElonMoosk/JunoStackOverflowGuard/releases/latest)
 
-关闭游戏后双击安装包。安装完成后守护程序会在后台运行，并在登录时自动启动。原版安装包内附旧文档，恢复时请按下方指南确认自己的存档路径。
+关闭游戏后双击安装包。安装完成后守护程序会在后台运行，并在登录时自动启动。安装目录中的 README.md 提供中英文恢复步骤。
 
 [安装与恢复指南](dist/README.md) · [守护脚本](dist/StackOverflowGuard.ps1) · [安装器源码](installer/src/Setup.cs) · [MIT](LICENSE)
 
@@ -38,7 +38,7 @@ After Juno exits, the guard checks the crash logs, saves a copy of the current e
 
 **[Download the Windows installer](https://github.com/ElonMoosk/JunoStackOverflowGuard/releases/latest/download/JunoStackOverflowGuard-Setup.exe)**
 
-Close the game and run the installer. The guard starts in the background and runs at sign-in. The original installer includes older documentation. Use the [current recovery guide](dist/README.md) to locate your own save.
+Close the game and run the installer. The guard starts in the background and runs at sign-in. The installer includes a bilingual recovery guide. Use the [current recovery guide](dist/README.md) to locate your own save.
 
 ### Build from source
 
