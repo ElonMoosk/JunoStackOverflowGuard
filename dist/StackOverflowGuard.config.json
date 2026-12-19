@@ -1,0 +1,25 @@
+﻿{
+  "_readme": "Juno StackOverflowGuard config. Relative paths resolve against this file's folder (the guard folder). crashRegex matches a REAL stack-overflow crash line: 'StackOverflowException:' at the start of a line, or Unity's 'The requested operation caused a stack overflow' text; a benign log line that merely mentions the word does not trigger a swap. See README.md before editing.",
+  "userDataRoot": "..",
+  "processNames": [
+    "SimpleRockets2"
+  ],
+  "pollIntervalMs": 2000,
+  "settleDelayMs": 800,
+  "gameLogs": [
+    "Player.log",
+    "Player-prev.log"
+  ],
+  "crashRegex": "(?m)^StackOverflowException:|The requested operation caused a stack overflow",
+  "craftDesignsSubdir": "UserData/CraftDesigns",
+  "settingsFile": "Settings.xml",
+  "gameStatesSubdir": "UserData/GameStates",
+  "payloadFile": "Wasp 3.1.xml",
+  "recoveryCraftSha256": "6e7a529235924e94405e657bee16827d4c2a9decf3095133a3010270bf6bd012",
+  "backupsDir": "backups",
+  "maxBackups": 10,
+  "logFile": "guard.log",
+  "logRotateBytes": 1048576,
+  "stateFile": "state.json",
+  "maxHandledSignatures": 40
+}

@@ -1,0 +1,8 @@
+installer/dist/
+*.exe
+*.xml
+.assets-*/
+installer/.build-stage-*/
+*.log
+state.json
+backups/
