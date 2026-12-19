@@ -1,18 +1,24 @@
-# Juno StackOverflowGuard · 朱诺栈溢出恢复守护
+# Juno StackOverflowGuard · 设计器崩溃恢复
 
-Windows PowerShell 5.1 · .NET Framework 4.x · [MIT](LICENSE)
+**当 Juno 每次打开设计器都因栈溢出而闪退时，让你能再次进入设计器。**
 
-游戏退出后，守护脚本检查 Unity 崩溃日志。检测到栈溢出时，它先备份设计器当前载具，再用 Wasp 3.1 替换编辑器临时文件，让你能重新打开设计器。独立保存的载具文件保持原样。它不会调整游戏的栈大小。
+守护程序在后台检查崩溃日志。确认游戏已经退出后，它先备份当前编辑器里的载具，再换入游戏自带的 Wasp 3.1。下次打开设计器时，你可以从载具库重新选择设计，或从备份中找回未保存的编辑内容。
 
-After Juno exits, the guard checks Unity logs for a stack overflow. It backs up the editor craft and replaces the editor copy with Wasp 3.1 so the designer can reopen. It leaves named designs and stack settings alone.
+[安装与恢复指南](dist/README.md) · [守护脚本](dist/StackOverflowGuard.ps1) · [安装器源码](installer/src/Setup.cs) · [MIT](LICENSE)
 
-[使用、恢复及卸载说明 / Operation, recovery and uninstall](dist/README.md) · [守护脚本 / Guard](dist/StackOverflowGuard.ps1) · [安装器源码 / Installer](installer/src/Setup.cs)
+### 适合哪些情况
 
-## 构建 / Build
+- 设计器自动载入上一次的载具，反复崩溃，来不及切换设计。
+- 日志中有 `StackOverflowException` 或 Unity 报告的栈溢出。
+- 你希望崩溃后能保留一份编辑器文件，再从较轻的载具开始。
 
-在 Windows PowerShell 中，从仓库根目录运行以下命令。构建脚本会查找本机原版 Wasp 3.1，校验其 SHA-256，编译安装器并自检 8 个内嵌文件。构建过程不会安装守护程序。
+**启用前请注意**，其他场景或模组引发的栈溢出也可能触发替换。守护程序默认保留 10 份编辑器备份，单独保存的载具不受影响。若你需要保护整个存档，可使用 [Juno Save Auto Backup](https://github.com/ElonMoosk/JunoBackupSetup)。若要调整游戏的栈预留，请查看 [Stack Expansion](https://github.com/ElonMoosk/Juno-Stack-Expansion)。
 
-Run from the repository root in Windows PowerShell. The build locates your local stock craft, verifies its hash against the [configuration](dist/StackOverflowGuard.config.json), compiles the installer and checks all eight embedded files. Building does not install the guard.
+### 从源码安装
+
+1. 在 Windows 上运行过一次游戏，确认本机有未修改的原版 `Wasp 3.1.xml`。
+2. 下载并解压源码，在项目根目录打开 Windows PowerShell 5.1，运行下方命令。脚本会查找本机载具并核对文件。找不到时，可用第二条命令指定实际路径。
+3. 双击输出的 `installer\dist\JunoStackOverflowGuard-Setup.exe`。安装后会在后台运行，并在当前用户登录时自动启动。要停止守护并取消自启动，运行安装目录中的 `uninstall.cmd`。
 
 ```powershell
 .\Build.ps1
@@ -20,6 +26,14 @@ Run from the repository root in Windows PowerShell. The build locates your local
 .\Build.ps1 -Craft "D:\Juno\Wasp 3.1.xml"
 ```
 
-输出文件为 `installer\dist\JunoStackOverflowGuard-Setup.exe`。双击后才会安装。安装前请阅读[操作说明](dist/README.md)，了解备份位置和自动启动设置。
+## English
 
-Run the resulting installer to install. See the [guide](dist/README.md) for backup locations and startup settings. The MIT license covers the code and documentation here. The game's stock craft is supplied locally and is excluded from this repository.
+**Get back into the designer when reopening your last craft repeatedly causes a stack overflow.**
+
+After Juno exits, the guard checks the crash logs, saves a copy of the current editor craft and substitutes the stock Wasp 3.1. You can then reopen the designer, choose a saved design or recover edits from a backup. The default limit is ten editor backups. A stack overflow in another scene or a mod may also trigger recovery.
+
+Download and extract the source. Run the first command above from the repository root in Windows PowerShell 5.1. The build uses .NET Framework 4.x and an unmodified local copy of Wasp 3.1. Use the second command with your own path if auto-detection fails. Run the resulting installer to start the guard and enable startup at sign-in. Run `uninstall.cmd` in the installation folder to stop it and remove the startup entry.
+
+[Setup and recovery](dist/README.md) · [Guard script](dist/StackOverflowGuard.ps1) · [Installer source](installer/src/Setup.cs)
+
+The MIT license covers this code and documentation. Game assets are supplied locally and are excluded from the repository. This is an independent community project.

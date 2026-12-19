@@ -1,9 +1,9 @@
-// Juno StackOverflowGuard - one-click setup (single-file WinExe, .NET Framework 4.x).
+﻿// Juno StackOverflowGuard - one-click setup (single-file WinExe, .NET Framework 4.x).
 // Build: see build.ps1 (embeds the 8 guard files as managed resources + Res.Manifest).
 // Behaviour: validate embedded files -> stop the guard running from the target folder only
 // -> atomically write the 8 files (backups/, state.json, guard.log are preserved) -> write the
 // Startup autostart entry -> start the hidden guard -> verify with the read-only -Status check.
-// It never touches the editor craft, the ISD craft, GameState.xml or Settings.xml.
+// It never touches the editor craft, named designs, GameState.xml or Settings.xml.
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -505,8 +505,8 @@ namespace JunoStackOverflowGuardSetup
             sb.Append("  3. 原子写入 8 个文件；保留 backups/、state.json、guard.log / write the 8 files; keep backups/, state.json, guard.log").Append("\r\n");
             sb.Append("  4. 写 Startup\\JunoStackOverflowGuard.vbs / write the autostart entry").Append("\r\n");
             sb.Append("  5. 启动隐藏守护并用 -Status 校验 RUNNING + payload OK / start the hidden guard and verify -Status").Append("\r\n");
-            sb.Append("  不碰 editor craft、ISD、GameState.xml、Settings.xml；不杀游戏进程。").Append("\r\n");
-            sb.Append("  Never touches the editor craft, ISD craft, GameState.xml or Settings.xml; never kills the game.").Append("\r\n");
+            sb.Append("  安装器保留已有载具和存档设置，游戏可保持运行。").Append("\r\n");
+            sb.Append("  Setup leaves existing designs and save settings in place and keeps the game running.").Append("\r\n");
             sb.Append("\r\n");
             sb.Append("日志 / Log: <install-dir>\\installer.log (appended; early path errors go to %TEMP%\\JunoStackOverflowGuard-Setup.log)").Append("\r\n");
             return sb.ToString();
@@ -1044,3 +1044,4 @@ namespace JunoStackOverflowGuardSetup
         }
     }
 }
+

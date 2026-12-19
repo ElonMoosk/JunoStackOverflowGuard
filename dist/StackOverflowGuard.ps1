@@ -11,7 +11,7 @@ opens the designer normally instead of crashing again.
 
 Design notes:
 - Only acts when the game is NOT running; never touches a running game.
-- Never touches other craft files, ISD live craft, GameState.xml or Settings.xml.
+- Never touches separately saved craft, GameState.xml or Settings.xml.
 - Backs up the current editor craft first; aborts if the backup cannot be verified.
 - Content-hash keyed state so the same crash log is handled only once.
 - Read-only status mode:  StackOverflowGuard.ps1 -Status
@@ -738,3 +738,4 @@ try {
     if ($null -ne $script:Mutex) { try { $script:Mutex.Dispose() } catch { } }
 }
 exit $exitCode
+
